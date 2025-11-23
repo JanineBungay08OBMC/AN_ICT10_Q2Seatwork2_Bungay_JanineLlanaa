@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Student Grade Calculator</title>
+
+<style> 
+body {
+    margin: 0;
+    font-family: 'Trebuchet MS';
+    background: linear-gradient(135deg, #f7e8ff 0%, #f3e8ff 60%, #e7c4ff 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #4a1f75;
+}
+
+.page-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    background: #ffffff;
+    width: 420px;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(88, 43, 140, 0.25);
+    border: 3px solid #d9b4ff;
+}
+
+.header h1 {
+    text-align: center;
+    margin: 0;
+    color: #5d2da8;
+    font-weight: 700;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #7a56b7;
+    margin-bottom: 20px;
+}
+
+.row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 14px;
+}
+
+.label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid #d9b4ff;
+    transition: 0.25s ease;
+    font-size: 14px;
+}
+
+.input:focus {
+    border-color: #b26bff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(139, 61, 255, 0.25);
+}
+
+hr {
+    border: none;
+    border-top: 2px solid #e5d1ff;
+    margin: 18px 0;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.btn {
+    width: 48%;
+    padding: 10px;
+    background: #a05aff;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #ffffff;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.btn:hover {
+    background: #8a3fed;
+}
+
+.btn.secondary {
+    background: #f2d4ff;
+    color: #6a2e9f;
+}
+
+.btn.secondary:hover {
+    background: #e8c0ff;
+}
+
+.result-box {
+    margin-top: 20px;
+    padding: 14px;
+    background: #f9efff;
+    border-radius: 12px;
+    font-weight: 600;
+    color: #4a1f75;
+    min-height: 35px;
+    text-align: center;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #9b7bd5;
+    font-size: 12px;
+}
+</style>
+</head>
+<body>
+    <div class="page-wrap">
+        <div class="container">
+            <header class="header">
+                <h1>Student Grade Calculator</h1>
+                <p class="subtitle">Enter student info and grades — click Calculate</p>
+            </header>
+
+            <main class="main">
+                <div class="row">
+                    <label class="label">First Name</label>
+                    <input id="first" class="input" type="text">
+                </div>
+
+                <div class="row">
+                    <label class="label">Last Name</label>
+                    <input id="last" class="input" type="text">
+                </div>
+
+                <hr>
+
+                <div class="row"><label class="label">Science</label><input id="science" class="input" type="number"></div>
+                <div class="row"><label class="label">Math</label><input id="math" class="input" type="number"></div>
+                <div class="row"><label class="label">English</label><input id="english" class="input" type="number"></div>
+                <div class="row"><label class="label">Filipino</label><input id="filipino" class="input" type="number"></div>
+                <div class="row"><label class="label">ICT</label><input id="ict" class="input" type="number"></div>
+                <div class="row"><label class="label">PE</label><input id="pe" class="input" type="number"></div>
+
+                <div class="actions">
+                    <button id="calcBtn" class="btn">Calculate GWA</button>
+                    <button id="clearBtn" class="btn secondary">Clear</button>
+                </div>
+
+                <div id="result" class="result-box"></div>
+
+            </main>
+
+            <footer class="footer">
+                <small>GRADES</small>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("calcBtn").addEventListener("click", function() {
+            let subjects = ["science", "math", "english", "filipino", "ict", "pe"];
+            let total = 0;
+            let count = subjects.length;
+
+            for (let s of subjects) {
+                let val = parseFloat(document.getElementById(s).value);
+                if (isNaN(val)) {
+                    document.getElementById("result").innerText = "⚠️ Please enter ALL grades!";
+                    return;
+                }
+                total += val;
+            }
+
+            let gwa = (total / count).toFixed(2);
+
+            const first = document.getElementById("first").value || "Student";
+            const last = document.getElementById("last").value || "";
+
+            document.getElementById("result").innerText =
+                first + " " + last + ", your GWA is: " + gwa;
+        });
+
+        document.getElementById("clearBtn").addEventListener("click", function() {
+            document.querySelectorAll("input").forEach(i => i.value = "");
+            document.getElementById("result").innerText = "";
+        });
+    </script>
+
+</body>
+</html>
